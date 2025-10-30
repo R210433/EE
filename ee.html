@@ -1,0 +1,244 @@
+import React from 'react'
+
+// SmartPlug Landing Page - Single-file React component
+// TailwindCSS utility classes used. Deploy on Vercel/Netlify with Tailwind configured.
+
+export default function SmartPlugLanding() {
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-white to-gray-50 text-gray-900 antialiased">
+      <header className="max-w-6xl mx-auto p-6 flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-full bg-green-500 flex items-center justify-center text-white font-bold">SP</div>
+          <div>
+            <h1 className="text-lg font-semibold">SmartPlug Innovations</h1>
+            <p className="text-xs text-gray-500">Affordable IoT energy monitoring for every home</p>
+          </div>
+        </div>
+        <nav className="hidden md:flex gap-6 text-sm text-gray-600">
+          <a href="#features" className="hover:text-gray-900">Features</a>
+          <a href="#how" className="hover:text-gray-900">How it works</a>
+          <a href="#pricing" className="hover:text-gray-900">Pricing</a>
+          <a href="#contact" className="hover:text-gray-900">Contact</a>
+        </nav>
+        <div className="hidden md:block">
+          <a className="inline-block px-4 py-2 rounded-lg bg-green-600 text-white text-sm font-medium" href="#purchase">Buy Now</a>
+        </div>
+        <div className="md:hidden">
+          <button aria-label="menu" className="p-2 rounded-lg bg-gray-100">☰</button>
+        </div>
+      </header>
+
+      <main className="max-w-6xl mx-auto px-6 py-12">
+        {/* Hero */}
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <div>
+            <h2 className="text-3xl md:text-4xl font-extrabold leading-tight">Cut your electricity bill with real-time appliance monitoring</h2>
+            <p className="mt-4 text-gray-700">SmartPlug gives you per-appliance power insights, remote control, scheduling and automated savings — all in an affordable plug-and-play device.</p>
+
+            <div className="mt-6 flex flex-col sm:flex-row gap-3">
+              <a href="#purchase" className="inline-flex items-center justify-center px-5 py-3 bg-green-600 text-white rounded-lg shadow">Get Started</a>
+              <a href="#how" className="inline-flex items-center justify-center px-5 py-3 border border-gray-200 rounded-lg text-gray-700">See How it Works</a>
+            </div>
+
+            <ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-gray-600">
+              <li>• Real-time appliance monitoring</li>
+              <li>• Auto-schedule & remote control</li>
+              <li>• Affordable—designed for Indian households</li>
+              <li>• Simple app (Android & iOS)</li>
+            </ul>
+
+            <div className="mt-6 text-xs text-gray-500">Join early users saving up to 15% on monthly electricity bills.</div>
+          </div>
+
+          <div className="relative bg-white rounded-2xl shadow-lg p-6">
+            {/* Mock phone UI */}
+            <div className="w-full h-[520px] md:h-[420px] flex items-center justify-center">
+              <div className="w-64 h-128 bg-gradient-to-b from-gray-900 to-gray-800 rounded-3xl p-4 shadow-inner text-white">
+                <div className="flex items-center justify-between">
+                  <div className="text-sm font-semibold">SmartPlug App</div>
+                  <div className="text-xs text-gray-300">Live</div>
+                </div>
+
+                <div className="mt-4">
+                  <div className="text-xs text-gray-300">Total Now</div>
+                  <div className="text-3xl font-bold">420 W</div>
+                </div>
+
+                <div className="mt-5 space-y-4">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <div className="text-sm">Ceiling Fan</div>
+                      <div className="text-xs text-gray-400">120 W</div>
+                    </div>
+                    <button className="px-3 py-1 bg-green-500 rounded-full text-white text-sm">On</button>
+                  </div>
+
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <div className="text-sm">Water Heater</div>
+                      <div className="text-xs text-gray-400">200 W</div>
+                    </div>
+                    <button className="px-3 py-1 bg-gray-700 rounded-full text-white text-sm">Off</button>
+                  </div>
+
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <div className="text-sm">LED Lights</div>
+                      <div className="text-xs text-gray-400">100 W</div>
+                    </div>
+                    <button className="px-3 py-1 bg-green-500 rounded-full text-white text-sm">On</button>
+                  </div>
+                </div>
+
+                <div className="mt-6 text-xs text-gray-400">Schedule • Alerts • Analytics</div>
+              </div>
+            </div>
+
+            <div className="absolute -bottom-6 left-1/2 transform -translate-x-1/2 flex gap-3">
+              <a className="inline-block px-4 py-2 bg-white border rounded-lg text-sm font-medium shadow" href="#purchase">Order Now</a>
+              <a className="inline-block px-4 py-2 bg-green-600 text-white rounded-lg text-sm font-medium" href="#contact">Request Demo</a>
+            </div>
+          </div>
+        </section>
+
+        {/* Features */}
+        <section id="features" className="mt-20">
+          <h3 className="text-2xl font-bold">Features</h3>
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <FeatureCard title="Real-time Monitoring" desc="See appliance-level power draw live on your phone." icon={<PowerIcon/>} />
+            <FeatureCard title="Remote Control" desc="Turn devices on/off from anywhere — and save instantly." icon={<RemoteIcon/>} />
+            <FeatureCard title="Scheduling & Alerts" desc="Auto-schedule appliances and get alerts for high usage." icon={<ClockIcon/>} />
+          </div>
+        </section>
+
+        {/* How it works */}
+        <section id="how" className="mt-16 bg-white rounded-2xl p-8 shadow">
+          <h3 className="text-2xl font-bold">How it works</h3>
+          <ol className="mt-4 space-y-4 text-gray-700 list-decimal list-inside">
+            <li>Plug SmartPlug into any socket and connect your appliance.</li>
+            <li>Install the SmartPlug app and connect the device to Wi‑Fi.</li>
+            <li>Monitor consumption, set schedules, and automate savings.</li>
+          </ol>
+
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-gray-600">
+            <div className="p-4 border rounded-lg">Plug & Play • No electrician</div>
+            <div className="p-4 border rounded-lg">Works with Android & iOS</div>
+            <div className="p-4 border rounded-lg">Optional cloud analytics</div>
+          </div>
+        </section>
+
+        {/* Pricing */}
+        <section id="pricing" className="mt-12">
+          <h3 className="text-2xl font-bold">Pricing</h3>
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <PriceCard tier="Starter" price="₹999" bullets={["Single SmartPlug","Basic monitoring","App control"]} />
+            <PriceCard tier="Pro" price="₹2,499" bullets={["Combo 3-pack","Advanced analytics","Priority support"]} featured />
+            <PriceCard tier="Enterprise" price="Custom" bullets={["Bulk orders","SaaS analytics","Integration support"]} />
+          </div>
+
+          <div className="mt-8 text-sm text-gray-600">Subscription: Optional premium plan ₹299/month for cloud analytics & multi-device management.</div>
+        </section>
+
+        {/* CTA */}
+        <section id="purchase" className="mt-16 rounded-2xl p-8 bg-gradient-to-r from-green-50 to-white border">
+          <div className="flex flex-col md:flex-row items-center justify-between">
+            <div>
+              <h4 className="text-xl font-bold">Ready to save on electricity?</h4>
+              <p className="text-gray-700 mt-2">Order SmartPlug today — easy setup, instant savings.</p>
+            </div>
+            <div className="mt-4 md:mt-0">
+              <a href="#contact" className="px-6 py-3 bg-green-600 text-white rounded-lg font-medium">Request Demo</a>
+            </div>
+          </div>
+        </section>
+
+        {/* Contact */}
+        <section id="contact" className="mt-10 mb-20">
+          <h3 className="text-2xl font-bold">Contact & Follow</h3>
+          <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <p className="text-gray-700">Email: hello@smartplug.in</p>
+              <p className="text-gray-700">Phone: +91 98765 43210</p>
+              <p className="text-gray-700 mt-4">Follow us on social media for updates and offers:</p>
+              <div className="flex gap-3 mt-3">
+                <a aria-label="instagram" href="#" className="text-gray-600">Instagram</a>
+                <a aria-label="youtube" href="#" className="text-gray-600">YouTube</a>
+                <a aria-label="facebook" href="#" className="text-gray-600">Facebook</a>
+              </div>
+            </div>
+
+            <div>
+              <form className="space-y-3">
+                <input className="w-full border p-3 rounded-lg" placeholder="Your name" />
+                <input className="w-full border p-3 rounded-lg" placeholder="Email" />
+                <textarea className="w-full border p-3 rounded-lg" rows={4} placeholder="Message"></textarea>
+                <button className="px-4 py-2 bg-green-600 text-white rounded-lg">Send Message</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="bg-white border-t mt-8">
+        <div className="max-w-6xl mx-auto p-6 text-sm text-gray-600">© {new Date().getFullYear()} SmartPlug Innovations — Made for efficient homes</div>
+      </footer>
+    </div>
+  )
+}
+
+function FeatureCard({title, desc, icon}){
+  return (
+    <div className="p-6 bg-white rounded-lg border shadow-sm flex gap-4 items-start">
+      <div className="w-12 h-12 bg-green-50 rounded-lg flex items-center justify-center">{icon}</div>
+      <div>
+        <div className="font-semibold">{title}</div>
+        <div className="text-sm text-gray-600 mt-1">{desc}</div>
+      </div>
+    </div>
+  )
+}
+
+function PriceCard({tier, price, bullets, featured}){
+  return (
+    <div className={`p-6 rounded-lg border ${featured ? 'ring-2 ring-green-200 bg-white' : 'bg-white'}`}>
+      <div className="flex items-center justify-between">
+        <div className="font-semibold">{tier}</div>
+        <div className="text-xl font-bold">{price}</div>
+      </div>
+      <ul className="mt-4 text-sm text-gray-600 space-y-2">
+        {bullets.map((b,i)=> <li key={i}>• {b}</li>)}
+      </ul>
+      <div className="mt-6">
+        <a className={`inline-block px-4 py-2 rounded-lg ${featured ? 'bg-green-600 text-white' : 'border border-gray-200 text-gray-700'}`} href="#purchase">Buy</a>
+      </div>
+    </div>
+  )
+}
+
+// Icons (simple SVGs)
+function PowerIcon(){
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+      <path d="M12 2v10" stroke="#16A34A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M5.2 7.7a7 7 0 1 0 13.6 0" stroke="#16A34A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg>
+  )
+}
+function RemoteIcon(){
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+      <rect x="6" y="3" width="12" height="18" rx="3" stroke="#059669" strokeWidth="2"/>
+      <circle cx="12" cy="8" r="1" fill="#059669" />
+      <path d="M9 15h6" stroke="#059669" strokeWidth="2" strokeLinecap="round"/>
+    </svg>
+  )
+}
+function ClockIcon(){
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+      <circle cx="12" cy="12" r="9" stroke="#059669" strokeWidth="2" />
+      <path d="M12 7v6l4 2" stroke="#059669" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg>
+  )
+}
+
